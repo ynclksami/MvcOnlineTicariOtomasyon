@@ -1,0 +1,94 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Siniflar
+@model List<Faturalar>
+@*@model List<FaturaKalem>*@
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<table class="table table-bordered" style="margin-top:20px;">
+    <tr>
+        <th>Seri Sıra No</th>
+        <th>Tarih</th>
+        <th>Saat</th>
+        <th>Toplam</th>
+        <th>Güncelle</th>
+        <th>Detaylar</th>
+        <th>Pop up Liste</th>
+        <th>Yeni Kalem</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.FaturaSeriNo @x.FaturaSiraNo</td>
+            <td>@x.Tarih</td>
+            <td>@x.Saat</td>
+            <td>@x.Toplam</td>
+            <td><a href="/Fatura/FaturaGetir/@x.Faturaid" class="btn btn-warning">Güncelle</a></td>
+            <td><a href="/Fatura/FaturaDetay/@x.Faturaid" class="btn btn-default" style="background-color:lightcoral;color:white;">Detay</a></td>
+            <td>
+                <button type="button" class="btn btn-warning" style="background-color:dodgerblue;color:white;" data-toggle="modal" data-target="#Modal1">PopUp</button>
+                <div class="modal" id="Modal1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <div class="modal-title">Fatura Kalem Ekranı</div>
+                            </div>
+                            <div class="modal-body">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <td>Açıklama</td>
+                                        <td>Miktar</td>
+                                        <td>Birim Fiyat</td>
+                                        <td>Tutar</td>
+                                    </tr>
+                                    @*@foreach (var a in Model)
+                                        {
+                                            <tr>
+                                                <td>@a.Aciklama</td>
+                                                <td>@a.Miktar</td>
+                                                <td>@a.BirimFiyat</td>
+                                                <td>@a.Tutar</td>
+                                            </tr>
+                                        }*@
+                                </table>
+                                <button type="button" class="btn btn-danger" data-dismiss="modal">Tamam</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </td>
+            <td><a href="/Fatura/FaturaDetay/@x.Faturaid" class="btn btn-default" style="background-color:thistle;color:white;">Kalem</a></td>
+        </tr>
+    }
+</table>
+<a href="/Fatura/FaturaEkle/" class="btn btn-primary">Yeni Fatura Girişi</a>
+<br /><br />
+<button type="button" class="btn btn-warning" style="background-color:#d95151;color:white" data-toggle="modal" data-target="#Modal2">PopUp Penceresi</button>
+<div class="modal" id="Modal2">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">PopUp Diyalog Ekranı</div>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered">
+                    <tr>
+                        <td>Seri No</td>
+                        <td>Sıra No</td>
+                        <td>Tutar</td>
+                    </tr>
+                    @foreach (var x in Model)
+                    {
+                        <tr>
+                            <td>@x.FaturaSeriNo</td>
+                            <td>@x.FaturaSiraNo</td>
+                            <td>@x.Toplam</td>
+                        </tr>
+                    }
+                </table>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Tamam</button>
+            </div>
+        </div>
+    </div>
+</div>

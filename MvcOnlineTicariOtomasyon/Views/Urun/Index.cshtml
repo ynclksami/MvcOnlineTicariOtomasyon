@@ -1,0 +1,44 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Siniflar
+@model List<Urun>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<br />
+@using (Html.BeginForm("Index", "Urun", FormMethod.Get))
+{
+    <p>
+        Ürün Adı: @Html.TextBox("p")
+        <input type="submit" value="Ara" />
+    </p>
+}
+
+<table class="table table-bordered" style="margin-top:20px;">
+    <tr>
+        <th>Ürün</th>
+        <th>Markası</th>
+        <th>Stok</th>
+        <th>Alış Fiyatı</th>
+        <th>Satış Fiyatı</th>
+        <th>Kategori</th>
+        <th>Sil</th>
+        <th>Güncelle</th>
+        <th>Satış Yap</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.UrunAd</td>
+            <td>@x.Marka</td>
+            <td>@x.Stok</td>
+            <td>@x.AlisFiyat ₺</td>
+            <td>@x.SatisFiyat ₺</td>
+            <td>@x.Kategori.KategoriAd</td>
+            <td><a href="/Urun/UrunSil/@x.Urunid" class="btn btn-danger">Sil</a></td>
+            <td><a href="/Urun/UrunGetir/@x.Urunid" class="btn btn-success">Güncelle</a></td>
+            <td><a href="/Urun/Satisyap/@x.Urunid" class="btn btn-default" style="background-color:#0094ff">Satış Yap</a></td>
+        </tr>
+    }
+</table>
+<a href="/Urun/UrunEkle/" class="btn btn-primary">Yeni Ürün</a>
+

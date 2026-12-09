@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.1705
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MvcOnlineTicariOtomasyon", "MvcOnlineTicariOtomasyon\MvcOnlineTicariOtomasyon.csproj", "{09BDD7D9-7F32-4677-A023-080464D498DD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{09BDD7D9-7F32-4677-A023-080464D498DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09BDD7D9-7F32-4677-A023-080464D498DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09BDD7D9-7F32-4677-A023-080464D498DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09BDD7D9-7F32-4677-A023-080464D498DD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0A888E4F-5E79-4911-AA1D-0AEB6904D1DE}
+	EndGlobalSection
+EndGlobal

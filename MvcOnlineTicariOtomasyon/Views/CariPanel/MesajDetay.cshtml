@@ -1,0 +1,134 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Siniflar
+@model List<Mesajlar>
+@{
+    ViewBag.Title = "MesajDetay";
+    Layout = "~/Views/Shared/_CariLayout.cshtml";
+}
+
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Mesajlarım</h1>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-3">
+                <a href="/CariPanel/YeniMesaj/" class="btn btn-dark btn-block mb-3">Yeni Mesaj</a>
+
+                @Html.Action("Folders", "CariPanel")
+                <!-- /.card -->
+                @Html.Action("Labels", "CariPanel")
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+            @foreach (var item in Model)
+            {
+                <div class="col-md-9">
+                    <div class="card card-dark card-outline">
+                        <div class="card-header">
+                            <h3 class="card-title">Mesajı Oku</h3>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body p-0">
+                            <div class="mailbox-read-info">
+                                <h5>Konu : <strong>@item.Konu</strong></h5>
+                                <h6>
+                                    Gönderen : <strong>@item.Gonderici</strong>
+                                    <span class="mailbox-read-time float-right">@Convert.ToDateTime(item.Tarih).ToString("dd/MM/yyyy")</span>
+                                </h6>
+                            </div>
+                            <!-- /.mailbox-read-info -->
+                            <div class="mailbox-read-message">
+                                <div class="form-group clearfix">
+                                    @if (item.Etiket == "Important")
+                                    {
+                                        <div class="icheck-danger d-inline">
+                                            <input type="radio" name="MessageLabel" checked="checked" value="Important" id="Important">
+                                            <label for="Important">
+                                                Önemli
+                                            </label>
+                                        </div>
+                                        <div class="icheck-warning d-inline ml-2">
+                                            <input type="radio" name="MessageLabel" disabled="disabled" value="Promotions" id="Promotions">
+                                            <label for="Promotions">
+                                                Promosyon
+                                            </label>
+                                        </div>
+                                        <div class="icheck-primary d-inline ml-2">
+                                            <input type="radio" name="MessageLabel" disabled="disabled" value="Social" id="Social">
+                                            <label for="Social">
+                                                Sosyal
+                                            </label>
+                                        </div>
+                                    }
+                                    @if (item.Etiket == "Promotions")
+                                    {
+                                        <div class="icheck-danger d-inline">
+                                            <input type="radio" name="MessageLabel" disabled="disabled" value="Important" id="Important">
+                                            <label for="Important">
+                                                Önemli
+                                            </label>
+                                        </div>
+                                        <div class="icheck-warning d-inline ml-2">
+                                            <input type="radio" name="MessageLabel" checked="checked" value="Promotions" id="Promotions">
+                                            <label for="Promotions">
+                                                Promosyon
+                                            </label>
+                                        </div>
+                                        <div class="icheck-primary d-inline ml-2">
+                                            <input type="radio" name="MessageLabel" disabled="disabled" value="Social" id="Social">
+                                            <label for="Social">
+                                                Sosyal
+                                            </label>
+                                        </div>
+                                    }
+                                    @if (item.Etiket == "Social")
+                                    {
+                                        <div class="icheck-danger d-inline">
+                                            <input type="radio" name="MessageLabel" disabled="disabled" value="Important" id="Important">
+                                            <label for="Important">
+                                                Önemli
+                                            </label>
+                                        </div>
+                                        <div class="icheck-warning d-inline ml-2">
+                                            <input type="radio" name="MessageLabel" disabled="disabled" value="Promotions" id="Promotions">
+                                            <label for="Promotions">
+                                                Promosyon
+                                            </label>
+                                        </div>
+                                        <div class="icheck-primary d-inline ml-2">
+                                            <input type="radio" name="MessageLabel" checked="checked" value="Social" id="Social">
+                                            <label for="Social">
+                                                Sosyal
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
+
+                                <p>
+                                    @Html.Raw(item.İcerik)
+                                </p>
+                            </div>
+                            <!-- /.mailbox-read-message -->
+                        </div>
+                        <!-- /.card-body -->
+                        <!-- /.card-footer -->
+                        <div class="card-footer">
+                            <a href="/CariPanel/MesajSilinenler/@item.MesajID" class="btn btn-default"><i class="far fa-trash-alt"></i> Sil</a>
+                        </div>
+                        <!-- /.card-footer -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+            }
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+
